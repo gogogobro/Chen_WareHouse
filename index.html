@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>满屏“我喜欢你”💖</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #fff;
+  }
+  .love-box {
+    position: absolute;
+    padding: 10px 20px;
+    border-radius: 15px;
+    color: white;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    animation: float 6s linear infinite;
+  }
+  @keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100px); opacity: 0.5; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+const loveTexts = [
+  "我喜欢你 💖", "你真好看 ✨", "遇见你真好 🌸", "心动是你 💕",
+  "世界因为你而温柔 🌷", "和你聊天真开心 😍", "你笑起来真好看 😊",
+  "今天的你最可爱 💫", "我在想你 💌", "有你真幸福 🌈"
+];
+
+const colors = [
+  "pink", "lightblue", "lavender", "lightyellow", "lightgreen",
+  "peachpuff", "thistle", "powderblue", "mistyrose", "honeydew"
+];
+
+function createLove() {
+  const div = document.createElement("div");
+  div.className = "love-box";
+  div.textContent = loveTexts[Math.floor(Math.random() * loveTexts.length)];
+  div.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+  const x = Math.random() * (window.innerWidth - 150);
+  const y = Math.random() * (window.innerHeight - 50);
+  div.style.left = x + "px";
+  div.style.top = y + "px";
+
+  document.body.appendChild(div);
+}
+
+setInterval(createLove, 300);
+</script>
+
+</body>
+</html>
